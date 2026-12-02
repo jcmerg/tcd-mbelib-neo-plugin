@@ -508,7 +508,10 @@ static void ambe2400_quantize(int b0, int b1, const float a[57], const mbe_parms
 	mbe_ambe2400_inverse_dct_tl(q.Cik_q, q.Ji, q.Tl_q);
 	ambe2400_pack(q.b, ambe_d);
 
-	cur->w0 = q.f0q * 2.0f * (float)M_PI;
+	// the decoder's pitch for b0: since mbelib-neo 2.6.13 the fundamental it
+	// plays, on DVSI's grid (mbe_ambe2400_code_pitch()), not f0 2 pi
+	float f0_played = 0.0f;
+	mbe_ambe2400_code_pitch(q.b[0], &f0_played, &cur->w0);
 	cur->L = q.L;
 	cur->K = 0;
 	cur->mutingThreshold = MBE_MUTING_THRESHOLD_AMBE;
