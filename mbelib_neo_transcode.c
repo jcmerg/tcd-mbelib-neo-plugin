@@ -524,8 +524,10 @@ static void ambe2400_quantize(int b0, int b1, const float a[57], const mbe_parms
 	cur->gamma = q.gamma_q;
 	// the decoder's frame mark for these bits (as mbelib-neo's ambe2400_encode_voice)
 	mbe_ambe2400_mark_unvoiced_pitch(cur, q.b[0]);
-	mbe_ambe2400_update_spectral_amplitudes(cur, &prediction_prev, q.Tl_q, UNVOICED_COEFF / sqrtf(cur->w0));
-	cur->Vl[0] &= ~MBE_AMBE2400_HISTORY_BITS;
+	mbe_ambe2400_update_spectral_amplitudes(cur, &prediction_prev, q.Tl_q, MBE_AMBE2400_UNVOICED_SCALE / sqrtf(cur->w0));
+	// a voice model's word, as the decoder leaves it (since 2.6.14): nothing of
+	// the frames before (a held tone, its mute and history bits)
+	cur->Vl[0] = 0;
 }
 
 static int code_ambe2400(const struct model *s, mbe_parms *cur, const mbe_parms *prev, char bits[49])
