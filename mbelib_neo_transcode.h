@@ -18,7 +18,7 @@ extern "C" {
 #endif
 
 // the mbelib-neo version mbelib_neo_transcode.c is written for
-#define MBE_TRANSCODE_MBELIB "2.6.13"
+#define MBE_TRANSCODE_MBELIB "2.6.14"
 
 // the three vocoders
 #define MBE_TRANSCODE_AMBE2400 0	// D-Star
