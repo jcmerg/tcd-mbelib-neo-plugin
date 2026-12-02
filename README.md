@@ -65,7 +65,7 @@ See "Codec plugins" in [tcd/README.md](https://github.com/jcmerg/urfd-ng/blob/ma
 Measured with PESQ against the original audio on FM recordings and clean speech; the figures and how they were measured are in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 
 - **DMR**: encoder and decoder as good as a DVSI DV3003, also with bit errors.
-- **D-Star**: the encoder as good as the DV3003 or a little better, the decoder close to it.
+- **D-Star**: the encoder as good as the DV3003 or a little better, the decoder as good as the DV3003, also with bit errors.
 - **P25**: a little better than tcd's own OP25 vocoder, mostly from the encoder; OP25 stays tcd's default.
 - **Direct transcoding**: +0.37 to +0.46 PESQ over decoding and encoding again.
 - **Speed**: on a Raspberry Pi 4 about 0.18 ms to encode and 0.04 ms to decode a 20 ms frame, on a Pi 5 0.09 and 0.03 ms.

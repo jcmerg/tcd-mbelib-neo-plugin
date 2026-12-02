@@ -6,6 +6,20 @@ Speed and sound of the plugin, measured with the versions named in each part. Th
 
 On a Raspberry Pi 4 (armhf) about 0.18 ms to encode and 0.04 ms to decode a 20 ms frame with the NEON routines (0.20 and 0.07 ms without, the frames encoded bit for bit the same), on a Pi 5 0.09 ms and 0.03 ms. Against a DVSI DV3003, frames go both ways: mbelib-neo frames decoded by the DV3003 and DV3003 frames decoded by mbelib-neo come out at the same level and envelope as the DV3003 on its own, for D-Star and DMR.
 
+mbelib-neo 2.6.13 (plugin 1.3.2, 2026-12-02), PESQ on the same 19 clips through tcd's `decode` and `codectest`, 2.6.12 (plugin 1.3.1) for comparison. 2.6.13 renders the decoders after DVSI's (phase source, mid-frame model, low band, gain tables, tones, output clip) and sends P25 tones as DVSI's P25 encoder does:
+
+| Path | DV3003 | 2.6.12 | 2.6.13 |
+|---|---|---|---|
+| DMR, DV3003 frames → decoder | 2.52 | 2.53 | 2.53 |
+| DMR, 1 / 3 / 5 % bit errors | 2.47 / 2.37 / 2.15 | 2.45 / 2.35 / 2.17 | 2.48 / 2.36 / 2.17 |
+| D-Star, DV3003 frames → decoder | 2.48 | 2.46 | 2.48 |
+| D-Star, 1 / 3 / 5 % bit errors | 2.44 / 2.33 / 2.07 | 2.39 / 2.25 / 2.04 | 2.45 / 2.33 / 2.07 |
+| DMR, the plugin at both ends | 2.52 | 2.65 | 2.64 |
+| D-Star, the plugin at both ends | 2.48 | 2.70 | 2.72 |
+| P25, the plugin at both ends | – | 2.80 | 2.80 |
+
+The D-Star decoder is now level with the DV3003, also with bit errors. The encoders' frames change too (D-Star and DMR in most clips); they were not measured through a DV3003 this time. `transcode` writes D-Star's history with the pitch the 2.6.13 decoder plays (`mbe_ambe2400_code_pitch()`, the fundamental on DVSI's grid).
+
 Encoders of mbelib-neo 2.6.12 (plugin 1.3.1, 2026-11-25), PESQ on the 19 clips described below against a DV3003, 2.6.11 (plugin 1.3.0) for comparison. 2.6.12 sends a frame with no voiced band at one fixed pitch code (D-Star b0 123, DMR 119, P25 127) and chooses the six spectral vectors of D-Star and DMR together:
 
 | Encoder → decoder | DV3003 on its own | 2.6.11 | 2.6.12 |

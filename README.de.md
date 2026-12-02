@@ -65,7 +65,7 @@ Einzelheiten unter „Codec-Plugins“ in [tcd/README.de.md](https://github.com/
 Gemessen mit PESQ gegen das Original-Audio auf FM-Mitschnitten und sauberer Sprache; die Zahlen und wie sie gemessen wurden, stehen in [docs/MEASUREMENTS.de.md](docs/MEASUREMENTS.de.md).
 
 - **DMR**: Encoder und Decoder so gut wie ein DVSI DV3003, auch mit Bitfehlern.
-- **D-Star**: Der Encoder so gut wie der DV3003 oder etwas besser, der Decoder nah dran.
+- **D-Star**: Der Encoder so gut wie der DV3003 oder etwas besser, der Decoder so gut wie der DV3003, auch mit Bitfehlern.
 - **P25**: etwas besser als der eigene OP25-Vocoder von tcd, vor allem durch den Encoder; OP25 bleibt der Standard von tcd.
 - **Direkt transcodieren**: +0,37 bis +0,46 PESQ gegenüber Dekodieren und erneutem Kodieren.
 - **Geschwindigkeit**: auf einem Raspberry Pi 4 etwa 0,18 ms zum Kodieren und 0,04 ms zum Dekodieren eines 20-ms-Frames, auf einem Pi 5 0,09 und 0,03 ms.

@@ -6,6 +6,20 @@ Geschwindigkeit und Klang des Plugins, gemessen mit den in jedem Teil genannten 
 
 Auf einem Raspberry Pi 4 (armhf) etwa 0,18 ms zum Kodieren und 0,04 ms zum Dekodieren eines 20-ms-Frames mit den NEON-Routinen (0,20 und 0,07 ms ohne, die kodierten Frames Bit für Bit gleich), auf einem Pi 5 0,09 ms und 0,03 ms. Gegen einen DVSI DV3003 gehen die Frames in beide Richtungen: mbelib-neo-Frames, die der DV3003 dekodiert, und DV3003-Frames, die mbelib-neo dekodiert, kommen mit demselben Pegel und Hüllkurvenverlauf an wie beim DV3003 allein, für D-Star und DMR.
 
+mbelib-neo 2.6.13 (Plugin 1.3.2, 02.12.2026), PESQ auf denselben 19 Clips über `decode` und `codectest` von tcd, 2.6.12 (Plugin 1.3.1) zum Vergleich. 2.6.13 rendert die Decoder nach denen von DVSI (Phasenquelle, Mid-Frame-Modell, unteres Band, Gain-Tabellen, Töne, Begrenzung der Ausgabe) und sendet P25-Töne wie der P25-Encoder von DVSI:
+
+| Pfad | DV3003 | 2.6.12 | 2.6.13 |
+|---|---|---|---|
+| DMR, DV3003-Frames → Decoder | 2,52 | 2,53 | 2,53 |
+| DMR, 1 / 3 / 5 % Bitfehler | 2,47 / 2,37 / 2,15 | 2,45 / 2,35 / 2,17 | 2,48 / 2,36 / 2,17 |
+| D-Star, DV3003-Frames → Decoder | 2,48 | 2,46 | 2,48 |
+| D-Star, 1 / 3 / 5 % Bitfehler | 2,44 / 2,33 / 2,07 | 2,39 / 2,25 / 2,04 | 2,45 / 2,33 / 2,07 |
+| DMR, das Plugin an beiden Enden | 2,52 | 2,65 | 2,64 |
+| D-Star, das Plugin an beiden Enden | 2,48 | 2,70 | 2,72 |
+| P25, das Plugin an beiden Enden | – | 2,80 | 2,80 |
+
+Der D-Star-Decoder liegt jetzt gleichauf mit dem DV3003, auch mit Bitfehlern. Auch die Frames der Encoder ändern sich (D-Star und DMR in den meisten Clips); über einen DV3003 wurden sie diesmal nicht gemessen. `transcode` schreibt die D-Star-Historie mit dem Pitch, den der Decoder von 2.6.13 spielt (`mbe_ambe2400_code_pitch()`, der Grundton auf DVSIs Raster).
+
 Encoder von mbelib-neo 2.6.12 (Plugin 1.3.1, 25.11.2026), PESQ auf den unten beschriebenen 19 Clips gegen einen DV3003, 2.6.11 (Plugin 1.3.0) zum Vergleich. 2.6.12 sendet einen Frame ohne stimmhaftes Band mit einem festen Pitch-Code (D-Star b0 123, DMR 119, P25 127) und wählt die sechs Spektralvektoren von D-Star und DMR gemeinsam:
 
 | Encoder → Decoder | DV3003 allein | 2.6.11 | 2.6.12 |

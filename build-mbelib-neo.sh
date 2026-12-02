@@ -1,10 +1,10 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Builds mbelib-neo 2.6.12 (its release source archive, with PFFFT in it, no
+# Builds mbelib-neo 2.6.13 (its release source archive, with PFFFT in it, no
 # download during the build) for the mbelib-neo codec plugin.
 #
-#   ./build-mbelib-neo.sh [<directory>]     (default: ./mbelib-neo-2.6.12)
+#   ./build-mbelib-neo.sh [<directory>]     (default: ./mbelib-neo-2.6.13)
 #
 # Then build the plugin with MBELIB=<directory>/install. Needs cmake 3.13 or
 # later, a C compiler, tar and curl or wget, and sha256sum (Linux) or shasum
@@ -21,8 +21,8 @@
 # A newer mbelib-neo: see docs/UPDATING.md.
 set -e
 
-VER=2.6.12
-SUM=d2b1c7966bd3f250c684b2fa5c9ff0637787034b40f2d74d363b20b043b38211
+VER=2.6.13
+SUM=254f8da593a8d220f5a54536c69d59e43c2383938563a6de9adacf2b58c64908
 DIR=${1:-mbelib-neo-$VER}
 URL=https://github.com/arancormonk/mbelib-neo/releases/download/v$VER/mbelib-neo-$VER-source.tar.gz
 
