@@ -6,6 +6,8 @@ Speed and sound of the plugin, measured with the versions named in each part. Th
 
 On a Raspberry Pi 4 (armhf) about 0.18 ms to encode and 0.04 ms to decode a 20 ms frame with the NEON routines (0.20 and 0.07 ms without, the frames encoded bit for bit the same), on a Pi 5 0.09 ms and 0.03 ms. Against a DVSI DV3003, frames go both ways: mbelib-neo frames decoded by the DV3003 and DV3003 frames decoded by mbelib-neo come out at the same level and envelope as the DV3003 on its own, for D-Star and DMR.
 
+mbelib-neo 2.6.15 (plugin 1.3.4, 2026-12-04) only fixes the build with GCC 12.1 and 12.2 for AArch64 (Debian 12, Raspberry Pi OS 64-bit), which stopped 2.6.14's Release build with an internal compiler error; the library computes the same. The plugin's checks give the same results as with 2.6.14.
+
 mbelib-neo 2.6.14 (plugin 1.3.3, 2026-12-03) changes what follows a tone: D-Star voice after a tone goes on on the tone's pulse train, and P25 decides a tone on its stored magnitudes exactly. On the 19 clips nothing changes: PESQ is the same as 2.6.13's to the third decimal in every path below, the plugin's own loops are bit for bit the same, and 4 of the 190 decodes of the DV3003's frames differ at all. `transcode` leaves a D-Star voice frame's model word empty, as the 2.6.14 encoder and decoder do (no held tone of an earlier frame in it).
 
 mbelib-neo 2.6.13 (plugin 1.3.2, 2026-12-02), PESQ on the same 19 clips through tcd's `decode` and `codectest`, 2.6.12 (plugin 1.3.1) for comparison. 2.6.13 renders the decoders after DVSI's (phase source, mid-frame model, low band, gain tables, tones, output clip) and sends P25 tones as DVSI's P25 encoder does:
