@@ -24,9 +24,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             mbelib-neo-*/install
@@ -61,7 +61,7 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends build-essential cmake curl ca-certificates git binutils
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: mbelib-neo
         run: ./build-mbelib-neo.sh
       - name: make check
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: CodecPlugin.h is tcd's
         run: |
           curl -fsSL -o /tmp/CodecPlugin.h https://raw.githubusercontent.com/jcmerg/urfd-ng/main/tcd/CodecPlugin.h
