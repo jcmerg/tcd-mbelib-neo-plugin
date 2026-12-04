@@ -19,18 +19,18 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # mbelib-neo is built before CodeQL starts watching: only the plugin's own
       # code is analysed, not the library of another project
       - name: mbelib-neo
         run: ./build-mbelib-neo.sh
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: c-cpp
           build-mode: manual
           queries: security-extended
       - name: Build the plugin
         run: make WERROR=1
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: /language:c-cpp
