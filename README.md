@@ -70,13 +70,25 @@ Measured with PESQ against the original audio on FM recordings and clean speech;
 - **Direct transcoding**: +0.37 to +0.46 PESQ over decoding and encoding again.
 - **Speed**: on a Raspberry Pi 4 about 0.18 ms to encode and 0.04 ms to decode a 20 ms frame, on a Pi 5 0.09 and 0.03 ms.
 
+## e2e tests
+
+`tests/e2e/` takes part in urfd-ng's end-to-end suite (`tests/e2e/` there, see its README) when this repository is cloned into `tcd/plugins/mbelib-neo`: tcd-a and tcd-b load the plugin for D-Star and DMR, so the suite's AMBE tests run on it, with the PESQ floors of `tests/e2e/floors.py`. Its own groups:
+
+- `mbelib-p25`: P25 through the plugin (`CodecP25 = mbelib-neo`) to and from DMR, D-Star and M17, the monitor's counters, switching back to OP25 and saving the choice
+- `mbelib-direct`, `mbelib-audio`: D-Star, DMR and P25 to each other through the plugin with `Transcode = direct` or `audio`
+- `mbelib-old`: the plugin as of 1.0.2 (no P25, built by `tests/e2e/Dockerfile.old`): P25 stays on OP25, and `CodecP25 = mbelib-neo` with it stops tcd
+
+```bash
+cd tests/e2e && ./run_all.sh mbelib-p25 mbelib-direct mbelib-audio mbelib-old   # in the urfd-ng checkout
+```
+
 ## Files
 
 - `mbelib_neo_plugin.cpp`: the plugin
 - `mbelib_neo_transcode.c`, `mbelib_neo_transcode.h`: direct transcoding, against mbelib-neo's private headers
 - `CodecPlugin.h`: a copy of tcd's plugin interface (`make check` compares it in `tcd/plugins/`); `make TCD=/path/to/urfd-ng/tcd` uses the one of a checkout instead
 - `build-mbelib-neo.sh`: fetches and builds mbelib-neo
-- `plugin.map`: the export list (Linux), `tests/`: the tests of `make check`
+- `plugin.map`: the export list (Linux), `tests/`: the tests of `make check`, `tests/e2e/`: those of urfd-ng's e2e suite
 - `docs/MEASUREMENTS.md`: speed and sound, measured
 - `docs/UPDATING.md`: moving to a newer mbelib-neo
 
