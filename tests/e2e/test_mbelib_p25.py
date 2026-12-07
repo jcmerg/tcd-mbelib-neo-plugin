@@ -53,11 +53,13 @@ def find_ini():
 INI = find_ini()
 
 # PESQ floors per path on en_male, 6 s: the lowest of the groups mbelib-p25 (through the
-# plugin) and mbelib-old (OP25), with either codec plugin leading (p25_to_dmr 2.72,
-# p25_to_dstar 2.47, p25_to_m17 2.70, dmr_to_p25 2.47, dstar_to_p25 2.33, m17_to_p25 2.58),
-# minus the room the floors had before
-FLOOR = {"p25_to_dmr": 2.31, "p25_to_dstar": 2.01, "p25_to_m17": 2.34,
-         "dmr_to_p25": 2.15, "dstar_to_p25": 1.97, "m17_to_p25": 2.16}
+# plugin) and mbelib-old (OP25), with either codec plugin leading, minus 0.3
+FLOOR = {"p25_to_dmr": 2.42,     # 2.72
+         "p25_to_dstar": 2.17,   # 2.47
+         "p25_to_m17": 2.40,     # 2.70
+         "dmr_to_p25": 2.17,     # 2.47
+         "dstar_to_p25": 2.03,   # 2.33
+         "m17_to_p25": 2.28}     # 2.58
 # P25 -> DMR level with OP25, dB of the received against the fixture (-14.1 measured)
 LEVEL_P25_TO_DMR = -14.3
 
