@@ -79,7 +79,9 @@ Measured with PESQ against the original audio on FM recordings and clean speech;
 - `mbelib-old`: the plugin as of 1.0.2 (no P25, built by `tests/e2e/Dockerfile.old`): P25 stays on OP25, and `CodecP25 = mbelib-neo` with it stops tcd
 
 ```bash
-cd tests/e2e && ./run_all.sh mbelib-p25 mbelib-direct mbelib-audio mbelib-old   # in the urfd-ng checkout
+cd tests/e2e                                                     # in the urfd-ng checkout
+./run_all.sh mbelib-p25 mbelib-direct mbelib-audio mbelib-old    # the plugin's groups
+E2E_CODEC=mbelib-neo ./run_all.sh -p -q                          # the whole suite with this plugin as the AMBE codec
 ```
 
 ## Files
