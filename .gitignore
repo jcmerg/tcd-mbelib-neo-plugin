@@ -6,3 +6,4 @@ mbelib-neo-*/
 *.dSYM/
 /tests/transcode_mute
 /tests/transcode_unvoiced
+__pycache__/

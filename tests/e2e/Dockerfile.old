@@ -1,0 +1,17 @@
+# The image of the group mbelib-old (run_old.sh): the e2e tcd image (build arg TCD_IMAGE,
+# urfd-ng tests/e2e/build.sh) with this plugin as of 1.0.2 (D-Star and DMR, no P25, codec
+# API 2) in /usr/local/lib/tcd/old/, built from that commit of the public repository.
+ARG TCD_IMAGE=urfd-e2e-tcd:latest
+FROM ubuntu:24.04 AS old
+ARG COMMIT=7b354cb0a5aed89132e5ef8fcc35cdaa45d771f8
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+RUN curl -fsSL "https://github.com/jcmerg/tcd-mbelib-neo-plugin/archive/$COMMIT.tar.gz" \
+        | tar xz --strip-components=1 \
+    && make -j4
+
+FROM ${TCD_IMAGE}
+COPY --from=old /build/mbelib_neo_codec.so /usr/local/lib/tcd/old/
