@@ -315,6 +315,7 @@ static const tcd_codec_plugin s_Plugin = {
 	// mbelib-neo keeps a stream's state in its mbe_parms (in SStream here) and its
 	// caches and random numbers per thread: tcd may code several streams at once
 	TCD_PLUGIN_CONCURRENT,
+	nullptr,	// api 6: no encoder delay
 };
 
 // the plugin's only exported symbol (-fvisibility=hidden and the export list in the Makefile)
