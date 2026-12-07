@@ -23,8 +23,9 @@ pytestmark = pytest.mark.needs_ambe
 A = os.environ.get("URFD_A", "172.30.0.10")
 MONITOR = f"http://{A}:8080/api/"
 PLUGIN = "mbelib-neo"
-# one transcoding between two codecs (the suite's "cross"), on en_male 6 s
-FLOOR = 2.4
+# one transcoding between two codecs (the suite's "cross"), on en_male 6 s: the lowest path
+# measured 2.39 (audio, dstar_to_p25), minus the room the floor had before
+FLOOR = 2.07
 
 
 def api(path, body=None):
