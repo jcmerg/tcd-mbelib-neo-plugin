@@ -85,13 +85,13 @@ static void lost_frame(int vocoder, char *bits)
 
 // the source's error level on frame 20 mutes; the lost frames after it
 // carry one below the mute: AMBE+2 and P25 follow the error rate, D-Star its
-// error level (PSIl[0], decaying by 0.99 a frame from 342 up)
+// error level (PSIl[0], decaying by 0.99 a frame, muting above 510)
 static void error_level(int vocoder, int n, mbe_parms *cur, mbe_parms *prev)
 {
 	if (vocoder == MBE_TRANSCODE_AMBE2400)
 	{
 		if (n >= 20)
-			prev->PSIl[0] = n == 20 ? 400.0f : 300.0f;
+			prev->PSIl[0] = n == 20 ? 600.0f : 300.0f;
 	}
 	else if (vocoder == MBE_TRANSCODE_AMBE2450)
 	{
@@ -210,7 +210,7 @@ static int run_quiet(struct codec *c, int src, int dst, const char *name)
 		else
 			frame = lost;
 		if (tone && n == 20)
-			dp.PSIl[0] = 400.0f;
+			dp.PSIl[0] = 600.0f;
 		else if (tone && n == 21)
 			dp.PSIl[0] = 0.0f;
 		if (decode(src, ref, &result, frame, &dc, &dp, &de) < 0)
